@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
+import com.parentingcontrol.service.AppAccessibilityService
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -59,18 +60,20 @@ fun OnboardingScreen(
     var hasOverlay by remember { mutableStateOf(hasOverlayPermission(context)) }
     var hasNotification by remember { mutableStateOf(hasNotificationPermission(context)) }
     var hasBatteryOptimization by remember { mutableStateOf(isBatteryOptimizationIgnored(context)) }
+    var hasAccessibility by remember { mutableStateOf(AppAccessibilityService.isEnabled(context)) }
+    val isMiui = remember { Build.MANUFACTURER.equals("Xiaomi", ignoreCase = true) }
 
     // Observe lifecycle events to refresh permission states when returning from settings
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                hasUsageStats = hasUsageStatsPermission(context)
-                hasOverlay = hasOverlayPermission(context)
-                hasNotification = hasNotificationPermission(context)
-                hasBatteryOptimization = isBatteryOptimizationIgnored(context)
-            }
-        }
+                    hasUsageStats = hasUsageStatsPermission(context)
+                    hasOverlay = hasOverlayPermission(context)
+                    hasNotification = hasNotificationPermission(context)
+                    hasBatteryOptimization = isBatteryOptimizationIgnored(context)
+                    hasAccessibility = AppAccessibilityService.isEnabled(context)
+                }      }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
@@ -205,11 +208,72 @@ fun OnboardingScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // 5. Accessibility Service - critical for OnePlus/MIUI foreground detection
+            PermissionItem(
+                title = "Accessibility Service",
+                description = "Essential for reliable app detection on OnePlus, Xiaomi & Motorola. Tap Grant → find 'ParentShield Monitor' → enable it.",
+                isGranted = hasAccessibility,
+                onGrantClick = {
+                    runCatching {
+                        context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                    }
+                }
+            )
+
+            // 6. MIUI-specific: AutoStart (Xiaomi/Redmi only)
+            if (isMiui) {
+                Spacer(modifier = Modifier.height(16.dp))
+                PermissionItem(
+                    title = "AutoStart (Xiaomi/Redmi)",
+                    description = "MIUI kills apps that don't have AutoStart enabled. Settings → Apps → Manage Apps → ParentShield → AutoStart → ON.",
+                    isGranted = false, // Cannot reliably check via API, always show as reminder
+                    onGrantClick = {
+                        // Try MIUI AutoStart settings directly
+                        runCatching {
+                            val intent = Intent().apply {
+                                component = android.content.ComponentName(
+                                    "com.miui.securitycenter",
+                                    "com.miui.permcenter.autostart.AutoStartManagementActivity"
+                                )
+                            }
+                            context.startActivity(intent)
+                        }.onFailure {
+                            // Fallback: open app info so user can find it
+                            runCatching {
+                                context.startActivity(
+                                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                                        data = Uri.parse("package:${context.packageName}")
+                                    }
+                                )
+                            }
+                        }
+                    }
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+                PermissionItem(
+                    title = "Background Popup (Xiaomi/Redmi)",
+                    description = "Required for the lock overlay to appear. App Info → Other Permissions → 'Display pop-up windows while running in the background' → Allow.",
+                    isGranted = false, // Cannot check via standard API
+                    onGrantClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                                    data = Uri.parse("package:${context.packageName}")
+                                }
+                            )
+                        }
+                    }
+                )
+            }
+
             Spacer(modifier = Modifier.weight(1f))
             Spacer(modifier = Modifier.height(32.dp))
 
-            // Complete button (enabled only when required permissions are granted)
+            // Complete button — require core permissions + accessibility
+            // MIUI cards are advisory (shown as reminders, not blocking)
             val allGranted = hasUsageStats && hasOverlay && hasBatteryOptimization &&
+                hasAccessibility &&
                 (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || hasNotification)
 
             GradientButton(

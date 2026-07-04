@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ParentShield</string>
+    <string name="accessibility_service_label">ParentShield Monitor</string>
+    <string name="accessibility_service_description">Detects which app is running in the foreground so ParentShield can enforce screen time limits and schedule locks configured by the parent. No personal data is read.</string>
 </resources>
