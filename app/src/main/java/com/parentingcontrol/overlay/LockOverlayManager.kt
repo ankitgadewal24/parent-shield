@@ -43,9 +43,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.ViewTreeLifecycleOwner
-import androidx.lifecycle.ViewTreeViewModelStoreOwner
-import androidx.savedstate.ViewTreeSavedStateRegistryOwner
+import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.lifecycle.setViewTreeViewModelStoreOwner
+import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.parentingcontrol.data.repository.AppRepository
 import com.parentingcontrol.ui.common.PinPad
 import com.parentingcontrol.ui.theme.AlertRed
@@ -113,9 +113,9 @@ class LockOverlayManager(private val context: Context) {
         )
 
         val view = ComposeView(context).apply {
-            ViewTreeLifecycleOwner.set(this, lo)
-            ViewTreeViewModelStoreOwner.set(this, lo)
-            ViewTreeSavedStateRegistryOwner.set(this, lo)
+            this.setViewTreeLifecycleOwner(lo)
+            this.setViewTreeViewModelStoreOwner(lo)
+            this.setViewTreeSavedStateRegistryOwner(lo)
             setContent {
                 ParentingControlTheme {
                     LockOverlayContent(

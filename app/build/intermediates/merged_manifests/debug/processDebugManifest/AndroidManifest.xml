@@ -63,7 +63,7 @@
             android:theme="@style/Theme.ParentingControl.LockScreen"
             android:turnScreenOn="true" />
 
-        <!-- App Monitor Foreground Service -->
+        <!-- App Monitor Foreground Service (watchdog + wake lock) -->
         <service
             android:name="com.parentingcontrol.service.AppMonitorService"
             android:enabled="true"
@@ -72,6 +72,21 @@
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Parental Control App Monitoring" />
+        </service>
+
+        <!-- Accessibility Service - reliable foreground detection on all OEM devices -->
+        <service
+            android:name="com.parentingcontrol.service.AppAccessibilityService"
+            android:exported="true"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
         </service>
 
         <!-- Boot Receiver -->

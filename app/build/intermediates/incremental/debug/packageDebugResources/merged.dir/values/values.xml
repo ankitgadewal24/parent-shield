@@ -8,6 +8,8 @@
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
     <color name="white">#FFFFFFFF</color>
+    <string name="accessibility_service_description">Detects which app is running in the foreground so ParentShield can enforce screen time limits and schedule locks configured by the parent. No personal data is read.</string>
+    <string name="accessibility_service_label">ParentShield Monitor</string>
     <string name="app_name">ParentShield</string>
     <style name="Theme.ParentingControl" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:statusBarColor">@android:color/transparent</item>

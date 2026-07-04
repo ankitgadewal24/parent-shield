@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:2:1-75:12
-INJECTED from D:\parenting-control\app\src\main\AndroidManifest.xml:2:1-75:12
-INJECTED from D:\parenting-control\app\src\main\AndroidManifest.xml:2:1-75:12
-INJECTED from D:\parenting-control\app\src\main\AndroidManifest.xml:2:1-75:12
+ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:2:1-89:12
+INJECTED from D:\parenting-control\app\src\main\AndroidManifest.xml:2:1-89:12
+INJECTED from D:\parenting-control\app\src\main\AndroidManifest.xml:2:1-89:12
+INJECTED from D:\parenting-control\app\src\main\AndroidManifest.xml:2:1-89:12
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\gk\.gradle\caches\transforms-3\0ca5caf4c170132361055eafd94294f6\transformed\material-1.11.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\gk\.gradle\caches\transforms-3\68c01e19414fdf8d551e83a84b1ff59b\transformed\jetified-appcompat-resources-1.6.1\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\gk\.gradle\caches\transforms-3\4fcbe3ee761b48254acf407ff118c46e\transformed\constraintlayout-2.0.1\AndroidManifest.xml:2:1-11:12
@@ -129,8 +129,8 @@ ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:14:5-95
 	android:name
 		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:14:22-92
 application
-ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:16:5-73:19
-INJECTED from D:\parenting-control\app\src\main\AndroidManifest.xml:16:5-73:19
+ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:16:5-87:19
+INJECTED from D:\parenting-control\app\src\main\AndroidManifest.xml:16:5-87:19
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\gk\.gradle\caches\transforms-3\0ca5caf4c170132361055eafd94294f6\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\gk\.gradle\caches\transforms-3\0ca5caf4c170132361055eafd94294f6\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\gk\.gradle\caches\transforms-3\4fcbe3ee761b48254acf407ff118c46e\transformed\constraintlayout-2.0.1\AndroidManifest.xml:9:5-20
@@ -231,26 +231,48 @@ ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:57:13-59:67
 		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:59:17-64
 	android:name
 		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:58:17-76
-receiver#com.parentingcontrol.service.BootReceiver
-ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:63:9-71:20
-	android:enabled
-		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:65:13-35
+service#com.parentingcontrol.service.AppAccessibilityService
+ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:63:9-74:19
+	android:label
+		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:66:13-64
 	android:exported
-		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:66:13-36
+		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:65:13-36
+	android:permission
+		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:67:13-79
 	android:name
-		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:64:13-49
+		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:64:13-60
+intent-filter#action:name:android.accessibilityservice.AccessibilityService
+ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:68:13-70:29
+action#android.accessibilityservice.AccessibilityService
+ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:69:17-92
+	android:name
+		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:69:25-89
+meta-data#android.accessibilityservice
+ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:71:13-73:72
+	android:resource
+		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:73:17-69
+	android:name
+		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:72:17-60
+receiver#com.parentingcontrol.service.BootReceiver
+ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:77:9-85:20
+	android:enabled
+		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:79:13-35
+	android:exported
+		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:80:13-36
+	android:name
+		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:78:13-49
 intent-filter#action:name:android.intent.action.BOOT_COMPLETED+category:name:android.intent.category.DEFAULT
-ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:67:13-70:29
+ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:81:13-84:29
 	android:priority
-		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:67:28-50
+		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:81:28-50
 action#android.intent.action.BOOT_COMPLETED
-ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:68:17-79
+ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:82:17-79
 	android:name
-		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:68:25-76
+		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:82:25-76
 category#android.intent.category.DEFAULT
-ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:69:17-76
+ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:83:17-76
 	android:name
-		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:69:27-73
+		ADDED from D:\parenting-control\app\src\main\AndroidManifest.xml:83:27-73
 uses-sdk
 INJECTED from D:\parenting-control\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from D:\parenting-control\app\src\main\AndroidManifest.xml
